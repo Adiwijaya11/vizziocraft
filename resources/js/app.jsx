@@ -93,7 +93,13 @@ function AppRoot({ initialPage, homeUrl, portfolioUrl, contactUrl, heroVideoUrl 
 const container = document.getElementById('app');
 
 if (container) {
-    const initialPage = container.dataset.page || 'home';
+    const path = typeof window !== 'undefined' ? window.location.pathname : '/';
+    const inferredPage = path.endsWith('/portofolio')
+        ? 'portfolio'
+        : path.endsWith('/kontak')
+          ? 'contact'
+          : 'home';
+    const initialPage = container.dataset.page || inferredPage;
     const homeUrl = container.dataset.homeUrl || '/';
     const portfolioUrl = container.dataset.portfolioUrl || '/portofolio';
     const contactUrl = container.dataset.contactUrl || '/kontak';

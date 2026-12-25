@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+        <title>Vizziocraft — Jasa Pembuatan Website, Aplikasi Mobile &amp; Sistem Bisnis</title>
+        <link rel="icon" type="image/png" href="/images/favicon.png" />
+        <link rel="apple-touch-icon" href="/images/favicon.png" />
+        <link rel="preconnect" href="https://fonts.bunny.net" crossorigin />
+        <link
+            rel="stylesheet"
+            href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700&display=swap"
+        />
+        <link rel="stylesheet" href="/resources/css/app.css" />
+        <script>
+            if (localStorage.getItem('theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+            }
+        </script>
+    </head>
+    <body class="min-h-screen bg-stone-50 text-stone-900 antialiased selection:bg-brand selection:text-white dark:bg-[#121617] dark:text-stone-100">
+        <div
+            id="app"
+            data-home-url="/"
+            data-portfolio-url="/portofolio"
+            data-contact-url="/kontak"
+            data-hero-video="/videos/hero-bg.mp4"
+        ></div>
+        <script type="module" src="/resources/js/app.jsx"></script>
+    </body>
+</html>

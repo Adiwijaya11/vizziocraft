@@ -1,0 +1,167 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+@source '../js/**/*.{js,jsx,ts,tsx}';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-brand-50: #f2f5f5;
+    --color-brand-100: #dde4e5;
+    --color-brand-200: #bfcccd;
+    --color-brand-500: #4f6466;
+    --color-brand-600: #425456;
+    --color-brand-700: #364547;
+    --color-brand: #4f6466;
+}
+
+@keyframes floatSlow {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.animate-float-slow {
+    animation: floatSlow var(--float-duration, 5s) ease-in-out infinite;
+    animation-delay: var(--float-delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-float-slow {
+        animation: none;
+    }
+}
+
+@keyframes modalBackdropIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes modalSpinIn {
+    0% {
+        opacity: 0;
+        transform: perspective(1200px) rotateY(-95deg) scale(0.84);
+    }
+    100% {
+        opacity: 1;
+        transform: perspective(1200px) rotateY(0deg) scale(1);
+    }
+}
+
+.animate-modal-backdrop {
+    animation: modalBackdropIn 260ms ease-out forwards;
+}
+
+.animate-modal-spin {
+    animation: modalSpinIn 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-modal-backdrop,
+    .animate-modal-spin {
+        animation: none;
+    }
+}
+
+@keyframes loaderBounce {
+    0%,
+    80%,
+    100% {
+        transform: translateY(0) scale(1);
+        opacity: 0.45;
+    }
+    40% {
+        transform: translateY(-14px) scale(1.12);
+        opacity: 1;
+    }
+}
+
+.animate-loader-bounce {
+    animation: loaderBounce 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-loader-bounce {
+        animation: none;
+    }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+    z-index: 1;
+}
+
+::view-transition-new(root) {
+    z-index: 9999;
+}
+
+@keyframes marqueeLeft {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+@keyframes marqueeRight {
+    0% {
+        transform: translate3d(-50%, 0, 0);
+    }
+    100% {
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.animate-marquee-left {
+    animation: marqueeLeft 34s linear infinite;
+}
+
+.animate-marquee-right {
+    animation: marqueeRight 38s linear infinite;
+}
+
+.animate-marquee-reviews {
+    animation: marqueeLeft 46s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-marquee-left,
+    .animate-marquee-right,
+    .animate-marquee-reviews {
+        animation: none;
+    }
+}
+
+@keyframes themeRippleOut {
+    0% {
+        transform: translate(-50%, -50%) scale(0.4);
+        opacity: 0.7;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(3.2);
+        opacity: 0;
+    }
+}
+
+.animate-theme-ripple {
+    animation: themeRippleOut 1100ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
